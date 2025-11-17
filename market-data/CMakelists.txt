@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+project(market_data_binance_kline)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Boost REQUIRED COMPONENTS system thread)
+find_package(OpenSSL REQUIRED)
+
+add_executable(market-data src/main.cpp)
+
+target_include_directories(market-data PRIVATE ${Boost_INCLUDE_DIRS})
+target_link_libraries(market-data PRIVATE ${Boost_LIBRARIES} OpenSSL::SSL OpenSSL::Crypto)
